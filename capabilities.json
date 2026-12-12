@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "routes": {
+    "project-spec": "PROJECT_SPEC.md#统一输出与验收",
+    "mobile-touch": "PROJECT_SPEC.md#移动与触屏"
+  },
+  "capabilities": [
+    {
+      "id": "desktop-web.table-row-actions",
+      "summary": "选择桌面表格的记录入口、单行动作、菜单、子行展开和批量操作",
+      "trigger": [
+        "鼠标或键盘主导的 Web 数据表",
+        "设计或评审行级或批量动作"
+      ],
+      "exclusions": [
+        "触屏优先",
+        "非表格任务"
+      ],
+      "status": "ready",
+      "path": "capabilities/desktop-web/table-row-actions.md"
+    },
+    {
+      "id": "web.information-architecture",
+      "summary": "定义页面结构、导航与内容分组",
+      "trigger": [
+        "导航难以查找",
+        "任务路径与页面归属待定"
+      ],
+      "exclusions": [
+        "仅调整单组件样式"
+      ],
+      "status": "planned",
+      "route": "project-spec"
+    },
+    {
+      "id": "web.visual-hierarchy",
+      "summary": "明确视觉重点、信息权重与页面扫描路径",
+      "trigger": [
+        "主次不清",
+        "需调整排版色彩或空间"
+      ],
+      "exclusions": [
+        "仅改业务数据或权限"
+      ],
+      "status": "planned",
+      "route": "project-spec"
+    },
+    {
+      "id": "web.component-design",
+      "summary": "定义通用组件的结构、状态与交互契约",
+      "trigger": [
+        "需新增组件",
+        "组件变体或状态不一致"
+      ],
+      "exclusions": [
+        "已匹配桌面表格专项的行操作"
+      ],
+      "status": "planned",
+      "route": "project-spec"
+    },
+    {
+      "id": "mobile-web.touch-interaction",
+      "summary": "规划触屏上的可发现动作、触控路径与反馈",
+      "trigger": [
+        "触屏优先的移动 Web",
+        "混合输入的触屏分支"
+      ],
+      "exclusions": [
+        "仅桌面指针与键盘"
+      ],
+      "status": "planned",
+      "route": "mobile-touch"
+    },
+    {
+      "id": "web.design-acceptance",
+      "summary": "据实现与验收条件检查设计落地",
+      "trigger": [
+        "交付验收",
+        "对照规格核查实现"
+      ],
+      "exclusions": [
+        "没有候选方案或实现的探索"
+      ],
+      "status": "planned",
+      "route": "project-spec"
+    }
+  ]
+}
