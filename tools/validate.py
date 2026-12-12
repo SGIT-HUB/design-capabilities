@@ -239,9 +239,11 @@ def self_test():
 
     index = json.loads(files["capabilities.json"])
     index["capabilities"].append(index["capabilities"][0])
+    # 保留其他文档引用的 README 章节，让每个反例只引入待测错误。
+    readme = files["README.md"] + b"\n"
     cases = {
-        "本地链接失效": {"README.md": b"[missing](missing.md)"},
-        "章节链接失效": {"README.md": b"[missing](PROJECT_SPEC.md#missing)"},
+        "本地链接失效": {"README.md": readme + b"[missing](missing.md)"},
+        "章节链接失效": {"README.md": readme + b"[missing](PROJECT_SPEC.md#missing)"},
         "能力 ID 重复": {"capabilities.json": json.dumps(index).encode("utf-8")},
     }
     for expected, replacement in cases.items():

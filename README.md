@@ -4,16 +4,24 @@
 
 ## 按任务查阅
 
-| 任务 | 阅读位置 | 当前状态 |
-| --- | --- | --- |
-| 桌面表格中的详情入口、行操作、原位展开与批量处理 | [桌面 Web 表格行操作](capabilities/desktop-web/table-row-actions.md) · [公开案例](cases/table-row-actions-evidence.md) | 可用 |
-| 用户找不到页面，或不清楚内容该放在哪里 | [信息架构](capabilities/web/information-architecture.md) | 可用 |
-| 错误不易察觉、页面主次不清、缩放后内容被挤掉 | [视觉层级](capabilities/web/visual-hierarchy.md) | 可用 |
-| 统一组件状态、异步反馈与焦点去向 | [通用组件](capabilities/web/component-design.md) | 可用 |
-| 触屏操作、移动布局、混合输入的触屏分支 | [触屏交互](capabilities/mobile-web/touch-interaction.md) | 可用 |
-| 核对设计稿和实现，复现缺陷及回归验证 | [设计落地验收](capabilities/web/design-acceptance.md) | 可用 |
+从五个设计领域中找到要解决的问题，再打开对应专题。比如想决定订单表里「编辑」按钮放在哪里，可以沿 **交互设计 → 数据表格 → 行操作** 查找。
 
-[能力索引](capabilities.json) 记录各项能力的稳定 ID、适用条件、排除条件和成熟度。只有 `ready` 有正式能力正文，`planned` 指向项目规格中的临时处理路径。
+- **信息架构**
+  - [页面归属与任务路径](capabilities/web/information-architecture.md) · 用户找不到页面，或不清楚内容该放在哪里。
+- **视觉设计**
+  - [视觉层级](capabilities/web/visual-hierarchy.md) · 错误不易察觉、页面主次不清、缩放后内容被挤掉。
+- **交互设计**
+  - 数据表格
+    - [行操作（桌面 Web）](capabilities/desktop-web/table-row-actions.md) · 决定如何打开记录、编辑当前行、展开补充信息和批量处理。见[公开案例](cases/table-row-actions-evidence.md)。
+    - 排序与筛选、分页与加载 · 暂无独立专题。批量操作目前由行操作专题覆盖。
+  - [触屏交互](capabilities/mobile-web/touch-interaction.md) · 在没有悬停的条件下发现和执行操作，处理滚动误触与混合输入。
+  - 表单交互、导航交互 · 暂无独立专题。
+- **组件设计**
+  - [通用组件的状态与交互](capabilities/web/component-design.md) · 统一组件状态、异步反馈与焦点去向。
+- **设计验收**
+  - [设计落地验收](capabilities/web/design-acceptance.md) · 核对设计稿和实现，复现缺陷及回归验证。
+
+[能力索引](capabilities.json) 记录各项能力的稳定 ID、适用条件、排除条件和成熟度。只有 `ready` 有正式能力正文，`planned` 指向项目规格中的临时处理路径。尚未登记的方向按[专题选择规则](PROJECT_SPEC.md#设计领域与专题选择)处理。
 
 ## 从一个评审问题开始
 

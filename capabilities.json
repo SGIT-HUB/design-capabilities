@@ -14,7 +14,8 @@
       ],
       "exclusions": [
         "触屏优先",
-        "非表格任务"
+        "非表格任务",
+        "仅涉及排序、筛选、分页或加载，不涉及记录入口、展开、行级或批量动作"
       ],
       "status": "ready",
       "path": "capabilities/desktop-web/table-row-actions.md"
