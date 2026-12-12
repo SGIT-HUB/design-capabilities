@@ -7,10 +7,10 @@
   "capabilities": [
     {
       "id": "desktop-web.table-row-actions",
-      "summary": "选择桌面表格的记录入口、单行动作、菜单、子行展开和批量操作",
+      "summary": "选择桌面表格的记录入口、单行动作、菜单、原位展开和批量操作",
       "trigger": [
         "鼠标或键盘主导的 Web 数据表",
-        "设计或评审行级或批量动作"
+        "设计或评审记录入口、行内详情、子行展开、行级或批量动作"
       ],
       "exclusions": [
         "触屏优先",
@@ -29,8 +29,8 @@
       "exclusions": [
         "仅调整单组件样式"
       ],
-      "status": "planned",
-      "route": "project-spec"
+      "status": "ready",
+      "path": "capabilities/web/information-architecture.md"
     },
     {
       "id": "web.visual-hierarchy",
@@ -42,8 +42,8 @@
       "exclusions": [
         "仅改业务数据或权限"
       ],
-      "status": "planned",
-      "route": "project-spec"
+      "status": "ready",
+      "path": "capabilities/web/visual-hierarchy.md"
     },
     {
       "id": "web.component-design",
@@ -55,8 +55,8 @@
       "exclusions": [
         "已匹配桌面表格专项的行操作"
       ],
-      "status": "planned",
-      "route": "project-spec"
+      "status": "ready",
+      "path": "capabilities/web/component-design.md"
     },
     {
       "id": "mobile-web.touch-interaction",
@@ -68,8 +68,8 @@
       "exclusions": [
         "仅桌面指针与键盘"
       ],
-      "status": "planned",
-      "route": "mobile-touch"
+      "status": "ready",
+      "path": "capabilities/mobile-web/touch-interaction.md"
     },
     {
       "id": "web.design-acceptance",
@@ -81,8 +81,8 @@
       "exclusions": [
         "没有候选方案或实现的探索"
       ],
-      "status": "planned",
-      "route": "project-spec"
+      "status": "ready",
+      "path": "capabilities/web/design-acceptance.md"
     }
   ]
 }

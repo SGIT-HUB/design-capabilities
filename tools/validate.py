@@ -6,6 +6,7 @@ import os
 import re
 import stat
 import sys
+from datetime import date
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
@@ -167,6 +168,67 @@ def validate(files):
     return len(seen), ready
 
 
+def review_entries(files):
+    """从已校验的正式专题提取人工复核清单，保留旧归档的普通校验能力。"""
+    entries = []
+    for row in json.loads(files["capabilities.json"])["capabilities"]:
+        if row["status"] != "ready":
+            continue
+        path = row["path"]
+        lines = files[path].decode("utf-8").splitlines()
+        values = {}
+        for field in ("复核日期", "复核条件", "待复核"):
+            matches = [line.split("：", 1)[1].strip() for line in lines
+                       if line.startswith(field + "：")]
+            if len(matches) != 1 or not matches[0]:
+                raise ValueError(f"{path} 需要唯一且非空的「{field}」行")
+            values[field] = matches[0]
+        stamp = values["复核日期"]
+        try:
+            # 新版 Python 也接受紧凑日期和周日期，统一以日历日期展示。
+            if date.fromisoformat(stamp).isoformat() != stamp:
+                raise ValueError
+        except ValueError:
+            raise ValueError(f"{path} 的复核日期无效，请填写 YYYY-MM-DD") from None
+        entries.append((stamp, row["id"], values["复核条件"], values["待复核"]))
+    return sorted(entries, key=lambda item: (item[3] == "无", item[0], item[1]))
+
+
+def test_review():
+    # 独立样本避免测试结果依赖实际专题数量、复核日期或排序。
+    rows = [
+        {"id": "test.middle", "status": "ready", "path": "middle.md"},
+        {"id": "test.old", "status": "ready", "path": "old.md"},
+        {"id": "test.new", "status": "ready", "path": "new.md"},
+        {"id": "test.plan", "status": "planned", "route": "project-spec"},
+    ]
+    example = "复核日期：2024-02-29\r\n复核条件：切换版本\r\n待复核：无"
+    files = {
+        "capabilities.json": json.dumps({"capabilities": rows}).encode(),
+        "old.md": example.replace("2024", "2020").encode(),
+        "middle.md": example.replace("2024-02-29", "2023-03-01").encode(),
+        "new.md": example.replace("无", "需重测").encode(),
+    }
+    expected_order = ["test.new", "test.old", "test.middle"]
+    if [entry[1] for entry in review_entries(files)] != expected_order:
+        raise ValueError("复核清单未正确排序或排除计划项")
+    print("通过  待复核项优先，组内按日期排列，跳过计划项")
+    for bad, expected in [
+        (example.replace("2024", "2025"), "复核日期无效"),
+        (example.replace("切换版本", ""), "复核条件"),
+        (example.split("待复核")[0], "待复核"),
+        (example + "\n待复核：无", "待复核"),
+    ]:
+        try:
+            review_entries({**files, "old.md": bad.encode()})
+        except ValueError as error:
+            if expected in str(error):
+                continue
+            raise
+        raise ValueError(f"复核清单未检出异常字段「{expected}」")
+    print("通过  已检出无效日期、空条件、缺失或重复的复核字段")
+
+
 def self_test():
     files = read_files(Path(__file__).resolve().parents[1])
     validate(files)
@@ -191,6 +253,7 @@ def self_test():
                 continue
             raise
         raise ValueError(f"自测未检出{expected}")
+    test_review()
 
 
 def main():
@@ -200,7 +263,9 @@ def main():
                         help="仓库目录或 ZIP 文件，默认使用当前目录")
     options = parser.add_argument_group("选项")
     options.add_argument("-h", "--help", action="help", help="查看使用说明")
-    options.add_argument("--self-test", action="store_true", help="用工具所在仓库运行自测")
+    modes = options.add_mutually_exclusive_group()
+    modes.add_argument("--self-test", action="store_true", help="用工具所在仓库运行自测")
+    modes.add_argument("--review", action="store_true", help="额外校验并列出正式专题的人工复核清单")
     args = parser.parse_args()
     try:
         if args.self_test:
@@ -208,8 +273,13 @@ def main():
         else:
             files = read_files(args.path)
             count, ready = validate(files)
+            entries = review_entries(files) if args.review else []
             print(f"通过  {len(files)} 个 UTF-8 文件，{count} 项能力"
                   f"（可用 {ready} 项，计划中 {count - ready} 项）")
+            for stamp, identifier, condition, pending in entries:
+                print(f"{stamp}  {identifier}  复核条件：{condition}")
+                if pending != "无":
+                    print(f"  待复核：{pending}")
     except (OSError, ValueError, BadZipFile) as error:
         print(f"校验失败  {error}", file=sys.stderr)
         return 1
